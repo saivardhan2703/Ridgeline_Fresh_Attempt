@@ -1,0 +1,103 @@
+{
+  "threshold": 0.7,
+  "extraction_accuracy": 0.9696969696969697,
+  "match_precision": 0.9230769230769231,
+  "match_recall": 0.75,
+  "additional_metrics": {
+    "matching_coverage": 0.6842105263157895,
+    "true_positives": 12,
+    "false_positives": 1,
+    "false_negatives": 4,
+    "extraction_correct_checks": 64,
+    "extraction_total_checks": 66,
+    "post_generation_threshold_filtering": {
+      "0.70": {
+        "true_positives": 12,
+        "false_positives": 1,
+        "false_negatives": 4,
+        "predicted": 13,
+        "unmatched": 6,
+        "precision": 0.9230769230769231,
+        "recall": 0.75,
+        "coverage": 0.6842105263157895,
+        "expected_matches": 17,
+        "total_generated_lines": 19
+      },
+      "0.80": {
+        "true_positives": 11,
+        "false_positives": 1,
+        "false_negatives": 5,
+        "predicted": 12,
+        "unmatched": 6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875,
+        "coverage": 0.631578947368421,
+        "expected_matches": 17,
+        "total_generated_lines": 19
+      },
+      "0.90": {
+        "true_positives": 11,
+        "false_positives": 1,
+        "false_negatives": 5,
+        "predicted": 12,
+        "unmatched": 6,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875,
+        "coverage": 0.631578947368421,
+        "expected_matches": 17,
+        "total_generated_lines": 19
+      }
+    },
+    "actual_matching_threshold_reruns": {
+      "0.70": {
+        "true_positives": 12,
+        "false_positives": 1,
+        "false_negatives": 4,
+        "predicted": 13,
+        "unmatched": 6,
+        "precision": 0.9230769230769231,
+        "recall": 0.75,
+        "coverage": 0.6842105263157895,
+        "expected_matches": 17,
+        "total_generated_lines": 19
+      },
+      "0.80": {
+        "true_positives": 11,
+        "false_positives": 1,
+        "false_negatives": 5,
+        "predicted": 12,
+        "unmatched": 7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875,
+        "coverage": 0.631578947368421,
+        "expected_matches": 17,
+        "total_generated_lines": 19
+      },
+      "0.90": {
+        "true_positives": 11,
+        "false_positives": 1,
+        "false_negatives": 5,
+        "predicted": 12,
+        "unmatched": 7,
+        "precision": 0.9166666666666666,
+        "recall": 0.6875,
+        "coverage": 0.631578947368421,
+        "expected_matches": 17,
+        "total_generated_lines": 19
+      }
+    },
+    "calculation_methods": {
+      "extraction_accuracy": "Aggregate correct checks / total checks (64/66); checks include customer_id, customer_name, each answer line's as_written, quantity and unit, and RFQ line-count.",
+      "precision": "true_positives / (true_positives + false_positives)",
+      "recall": "true_positives / (true_positives + false_negatives)",
+      "coverage": "predicted part matches / total generated lines",
+      "post_generation": "Filters confidence in already-generated 0.80 pipeline outputs; it does not rerun matching.",
+      "actual_reruns": "Pipeline rerun at each candidate threshold; 0.80 remains selected unless rerun evidence improves precision or recall."
+    },
+    "limitations": [
+      "Post-generation threshold filtering cannot recover matches removed by the pipeline cutoff.",
+      "Small answer-key coverage (three RFQs) limits statistical confidence.",
+      "Extraction text comparison is positional and tolerant only for substring inclusion."
+    ]
+  }
+}
