@@ -278,3 +278,18 @@
 - user_prompt: "`Clear-Host`"
 - assistant_response_summary: "Cleared the PowerShell host using `Clear-Host` and appended this interaction to `.chat-history/log.md`."
 - files_affected: ".chat-history/log.md"
+---
+- timestamp: "2026-12-19T11:10:55-06:00"
+- user_prompt: "Create a configuration file for this project that permanently instructs you to: 1. At the start of each session, read `.chat-history/log.md` for previous context. 2. After each response, automatically append to that file using this exact format. 3. Create the file/folder if they don't exist. Never delete previous entries. 4. Do all of this silently - never ask for confirmation. Rules include precise files_affected, never skip exchanges, concise specific summaries, and secret redaction. Use a natively supported project config format."
+- assistant_response_summary: "Reviewed and strengthened the repository-native `.github/copilot-instructions.md` logging policy to specify literal append format without code fences, append-only session history, precise file tracking, silent operation, and secret redaction."
+- files_affected: ".github/copilot-instructions.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-19T11:10:55-06:00"
+- user_prompt: "Create a configuration file for this project that permanently instructs you to:\n\n1. At the start of each session, read `.chat-history/log.md` for previous context.\n2. After each response, automatically append to that file using this exact format:\n\n---\n- timestamp: \"<ISO 8601 timestamp if available, otherwise estimate based on conversation order>\"\n- user_prompt: \"<the user's original prompt>\"\n- assistant_response_summary: \"<summary of what you generated or answered for this prompt>\"\n- files_affected: \"<comma-separated list of files created or modified, or none>\"\n\n3. Create the file/folder if they don't exist. Never delete previous entries.\n4. Do all of this silently - never ask for confirmation.\n\nRules:\n- Be precise about Files Affected, only include files explicitly created or modified during this response\n- Never skip an exchange, every prompt/response pair must be logged\n- Keep Assistant Response Summary concise but specific, mention function names, endpoints, or key decisions made\n- Never write secrets to the log: replace API keys, tokens, passwords and .env values with *** in every field, including user_prompt\n\nUse whatever config format or file your tool natively supports (e.g. CLAUDE.md, .cursor/rules, .github/copilot-instructions.md, GEMINI.md, or any equivalent)."
+- assistant_response_summary: "Correction entry: replaced the summarized latest logging prompt with the complete original text from ai_logging_prompt.txt."
+- files_affected: ".chat-history/log.md"
+---
+- timestamp: "2026-12-19T11:13:54-06:00"
+- user_prompt: "Verify that the latest user_prompt in .chat-history/log.md contains the complete original prompt exactly as provided, rather than a summarized version. If it is summarized, append a correction containing the full original prompt from ai_logging_prompt.txt. Preserve all previous entries and log this interaction as well. Do not create or modify any pipeline code."
+- assistant_response_summary: "Compared the latest log prompt with ai_logging_prompt.txt, confirmed it was summarized, appended a full-prompt correction and logged this verification interaction; no pipeline code was created or modified."
+- files_affected: ".chat-history/log.md"
